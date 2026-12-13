@@ -3,7 +3,7 @@
 @section('konten')
 <section>
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2">
-        <x-gambar :src="$item->gambar" :label="$item->nama" :warna="$item->d('warna')" class="aspect-square rounded-3xl" />
+        <x-gambar :src="$item->gambar" :label="$item->nama" :ikon="$item->ikon" :warna="$item->d('warna')" class="aspect-square rounded-3xl" />
         <div>
             <nav class="mb-4 text-sm text-stone-500"><a href="/produk" class="hover:text-c">← Semua produk</a></nav>
             <p class="label-seksi">{{ $item->subjudul }}</p>
@@ -22,7 +22,7 @@
     <div class="grid grid-cols-2 gap-5 md:grid-cols-3">
         @foreach($lain as $p)
         <a href="/{{ request()->segment(1) }}/{{ $p->slug }}" class="overflow-hidden rounded-2xl border border-stone-200 bg-white">
-            <x-gambar :src="$p->gambar" :label="$p->nama" :warna="$p->d('warna')" class="aspect-[4/3]" />
+            <x-gambar :src="$p->gambar" :label="$p->nama" :ikon="$p->ikon" :warna="$p->d('warna')" class="aspect-[4/3]" />
             <div class="p-4 font-semibold">{{ $p->nama }}<div class="text-sm text-c">{{ $p->harga_rp }}</div></div>
         </a>
         @endforeach

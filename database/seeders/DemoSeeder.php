@@ -75,7 +75,7 @@ class DemoSeeder extends Seeder
             'hero_judul' => 'Desa Lontar Asri, maju bersama warga',
             'hero_sub' => 'Informasi pemerintahan, layanan surat online, dan laporan Dana Desa yang terbuka untuk semua warga, di mana pun berada.',
             'alamat' => 'Jl. Poros Desa No. 1, Desa Lontar Asri, Kabupaten Kupang, NTT',
-            'telepon' => '0380-000000', 'whatsapp' => config('demo.whatsapp'), 'email' => 'pemdes@lontarasri.desa.id',
+            'telepon' => '0822-4729-0150', 'whatsapp' => config('demo.whatsapp'), 'email' => 'pemdes@lontarasri.desa.id',
             'jam_layanan' => 'Senin–Jumat, 08.00–15.00 WITA',
             'visi' => 'Terwujudnya Desa Lontar Asri yang mandiri, sejahtera, dan berbudaya berlandaskan gotong royong.',
             'misi' => ['Meningkatkan kualitas pelayanan administrasi yang cepat dan transparan', 'Mengembangkan BUMDes dan produk unggulan desa', 'Membangun infrastruktur air bersih dan jalan desa', 'Melestarikan budaya dan kearifan lokal'],
@@ -121,11 +121,11 @@ class DemoSeeder extends Seeder
             ['nama' => 'Penanggulangan Bencana', 'deskripsi' => 'BLT & keadaan darurat', 'harga' => 50_000_000, 'data' => ['jenis' => 'belanja', 'realisasi' => 37_500_000]],
         ]);
         $this->items('produk', [
-            ['nama' => 'Gula Lontar Cair', 'subjudul' => 'BUMDes Lontar Asri', 'harga' => 35_000, 'deskripsi' => 'Gula air dari nira lontar yang dimasak perlahan di tungku kayu. Manis legit, cocok untuk kopi, kue, dan bubur.', 'data' => ['satuan' => 'botol 600 ml', 'warna' => '#8A5A22', 'produsen' => 'Kelompok Tani Dusun A']],
-            ['nama' => 'Tikar Anyaman Lontar', 'subjudul' => 'Kelompok Perajin Mama-Mama', 'harga' => 150_000, 'deskripsi' => 'Tikar anyaman daun lontar ukuran 1,5 x 2 meter. Kuat, dingin, dan dikerjakan tangan.', 'data' => ['satuan' => 'lembar', 'warna' => '#B08B4F', 'produsen' => 'Kelompok Perajin Dusun C']],
-            ['nama' => 'Madu Hutan', 'subjudul' => 'BUMDes Lontar Asri', 'harga' => 120_000, 'deskripsi' => 'Madu hutan murni hasil panen warga dari kawasan perbukitan desa.', 'data' => ['satuan' => 'botol 500 ml', 'warna' => '#C78A12', 'produsen' => 'Kelompok Pemanen Madu']],
-            ['nama' => 'Jagung Bose Instan', 'subjudul' => 'UMKM Dapur Mama', 'harga' => 25_000, 'deskripsi' => 'Jagung bose siap masak, tinggal tambah santan dan kacang. Rasa khas rumah.', 'data' => ['satuan' => 'pak 500 g', 'warna' => '#D9A62E', 'produsen' => 'UMKM Dapur Mama']],
-            ['nama' => 'Kopi Robusta Bukit', 'subjudul' => 'Kelompok Tani Kopi', 'harga' => 60_000, 'deskripsi' => 'Kopi robusta sangrai sedang, digiling saat dipesan.', 'data' => ['satuan' => 'pak 250 g', 'warna' => '#4A2E1F', 'produsen' => 'Kelompok Tani Kopi']],
+            ['nama' => 'Gula Lontar Cair', 'ikon' => '🍯', 'subjudul' => 'BUMDes Lontar Asri', 'harga' => 35_000, 'deskripsi' => 'Gula air dari nira lontar yang dimasak perlahan di tungku kayu. Manis legit, cocok untuk kopi, kue, dan bubur.', 'data' => ['satuan' => 'botol 600 ml', 'warna' => '#8A5A22', 'produsen' => 'Kelompok Tani Dusun A']],
+            ['nama' => 'Tikar Anyaman Lontar', 'ikon' => '🧺', 'subjudul' => 'Kelompok Perajin Mama-Mama', 'harga' => 150_000, 'deskripsi' => 'Tikar anyaman daun lontar ukuran 1,5 x 2 meter. Kuat, dingin, dan dikerjakan tangan.', 'data' => ['satuan' => 'lembar', 'warna' => '#B08B4F', 'produsen' => 'Kelompok Perajin Dusun C']],
+            ['nama' => 'Madu Hutan', 'ikon' => '🐝', 'subjudul' => 'BUMDes Lontar Asri', 'harga' => 120_000, 'deskripsi' => 'Madu hutan murni hasil panen warga dari kawasan perbukitan desa.', 'data' => ['satuan' => 'botol 500 ml', 'warna' => '#C78A12', 'produsen' => 'Kelompok Pemanen Madu']],
+            ['nama' => 'Jagung Bose Instan', 'ikon' => '🌽', 'subjudul' => 'UMKM Dapur Mama', 'harga' => 25_000, 'deskripsi' => 'Jagung bose siap masak, tinggal tambah santan dan kacang. Rasa khas rumah.', 'data' => ['satuan' => 'pak 500 g', 'warna' => '#D9A62E', 'produsen' => 'UMKM Dapur Mama']],
+            ['nama' => 'Kopi Robusta Bukit', 'ikon' => '☕', 'subjudul' => 'Kelompok Tani Kopi', 'harga' => 60_000, 'deskripsi' => 'Kopi robusta sangrai sedang, digiling saat dipesan.', 'data' => ['satuan' => 'pak 250 g', 'warna' => '#4A2E1F', 'produsen' => 'Kelompok Tani Kopi']],
         ]);
         $this->posts([
             ['Musyawarah Desa Bahas Rencana Pembangunan Tahun Depan', 'Pemerintahan', $this->p('Pemerintah Desa Lontar Asri menggelar Musyawarah Desa yang dihadiri BPD, tokoh masyarakat, tokoh agama, dan perwakilan perempuan dari keempat dusun.', 'Musyawarah menyepakati tiga prioritas pembangunan: perluasan jaringan air bersih ke Dusun D, rabat jalan menuju kebun warga, dan pelatihan pengolahan gula lontar.', '<blockquote>Usulan warga adalah dasar perencanaan. Terima kasih kepada semua yang sudah hadir dan bersuara. — Kepala Desa</blockquote>')],

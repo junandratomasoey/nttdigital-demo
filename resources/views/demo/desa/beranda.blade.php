@@ -118,7 +118,7 @@
         <div class="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
             @foreach($produk as $p)
             <a href="/produk/{{ $p->slug }}" class="group overflow-hidden rounded-2xl border border-stone-200 bg-white">
-                <x-gambar :src="$p->gambar" :label="$p->nama" :warna="$p->d('warna')" class="aspect-square" />
+                <x-gambar :src="$p->gambar" :label="$p->nama" :ikon="$p->ikon" :warna="$p->d('warna')" class="aspect-square" />
                 <div class="p-4">
                     <div class="font-semibold text-stone-900 group-hover:text-c">{{ $p->nama }}</div>
                     <div class="mt-1 text-sm font-semibold text-c">{{ $p->harga_rp }} <span class="font-normal text-stone-500">/ {{ $p->d('satuan') }}</span></div>
