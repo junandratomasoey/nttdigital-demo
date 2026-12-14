@@ -45,6 +45,9 @@
         </div>
         @endforeach
     </dl>
+    <div class="border-t border-stone-100 py-3 text-center">
+        <a href="/data-desa" class="text-sm font-semibold text-c hover:underline">Lihat data penduduk &amp; peta wilayah →</a>
+    </div>
 </section>
 
 {{-- LAYANAN SURAT --}}

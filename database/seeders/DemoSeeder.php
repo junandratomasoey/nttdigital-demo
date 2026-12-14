@@ -90,6 +90,16 @@ class DemoSeeder extends Seeder
                 'nama_pendek' => 'Lontar Asri', 'sub_nama' => 'Kabupaten Kupang · Nusa Tenggara Timur',
                 'judul_profil' => 'Profil Desa', 'tipe_orang' => 'perangkat',
                 'kepala' => ['nama' => 'Yosef M. Benu', 'sambutan' => 'Website ini kami hadirkan agar setiap warga — termasuk anak-anak desa yang merantau — bisa mengikuti pembangunan desa dan mengurus layanan dengan lebih mudah.'],
+                // Peta wilayah (fiktif): pusat, zoom, dan batas tiap dusun [lat, lng]
+                'peta' => [
+                    'pusat' => [-10.2150, 123.8350], 'zoom' => 14,
+                    'dusun' => [
+                        ['nama' => 'Dusun A', 'warna' => '#1F5F3F', 'batas' => [[-10.1950, 123.8150], [-10.1950, 123.8360], [-10.2140, 123.8340], [-10.2160, 123.8150]]],
+                        ['nama' => 'Dusun B', 'warna' => '#D4A62A', 'batas' => [[-10.1950, 123.8360], [-10.1960, 123.8550], [-10.2130, 123.8550], [-10.2140, 123.8340]]],
+                        ['nama' => 'Dusun C', 'warna' => '#2E7D9A', 'batas' => [[-10.2160, 123.8150], [-10.2140, 123.8340], [-10.2330, 123.8360], [-10.2350, 123.8170]]],
+                        ['nama' => 'Dusun D', 'warna' => '#A0522D', 'batas' => [[-10.2140, 123.8340], [-10.2130, 123.8550], [-10.2340, 123.8540], [-10.2330, 123.8360]]],
+                    ],
+                ],
             ],
         ]);
 
@@ -97,6 +107,34 @@ class DemoSeeder extends Seeder
             ['nama' => 'Penduduk', 'subjudul' => '2.847'], ['nama' => 'Kepala keluarga', 'subjudul' => '712'],
             ['nama' => 'Dusun', 'subjudul' => '4'], ['nama' => 'Luas wilayah', 'subjudul' => '18,6 km²'],
         ]);
+        // Data penduduk untuk halaman Data Desa: subjudul = jumlah jiwa, data.kelompok = nama grafik
+        $penduduk = [
+            'Jenis kelamin' => [['Laki-laki', 1421], ['Perempuan', 1426]],
+            'Kelompok umur' => [['0–5 tahun', 268], ['6–17 tahun', 642], ['18–30 tahun', 597], ['31–45 tahun', 581], ['46–60 tahun', 472], ['Di atas 60 tahun', 287]],
+            'Penduduk per dusun' => [['Dusun A', 812], ['Dusun B', 694], ['Dusun C', 735], ['Dusun D', 606]],
+            'Pekerjaan' => [['Petani & peternak', 812], ['Pelajar & mahasiswa', 589], ['Belum/tidak bekerja', 395], ['Buruh harian', 233], ['Perajin & UMKM', 214], ['Pedagang & wiraswasta', 156], ['Pensiunan & lainnya', 132], ['PNS/TNI/Polri', 48]],
+            'Pendidikan terakhir (usia 18+)' => [['Tidak/belum sekolah', 142], ['SD', 701], ['SMP', 455], ['SMA/SMK', 512], ['Diploma/Sarjana', 127]],
+        ];
+        $baris = [];
+        foreach ($penduduk as $kelompok => $isi) {
+            foreach ($isi as [$nama, $jumlah]) {
+                $baris[] = ['nama' => $nama, 'subjudul' => (string) $jumlah, 'data' => ['kelompok' => $kelompok]];
+            }
+        }
+        $this->items('penduduk', $baris);
+        $this->items('lokasi', [
+            ['nama' => 'Kantor Desa Lontar Asri', 'ikon' => '🏛️', 'subjudul' => 'Pemerintahan', 'deskripsi' => 'Pelayanan administrasi, Senin–Jumat 08.00–15.00 WITA.', 'data' => ['lat' => '-10.2135', 'lng' => '123.8345']],
+            ['nama' => 'SD Inpres Lontar Asri', 'ikon' => '🏫', 'subjudul' => 'Pendidikan', 'deskripsi' => 'Sekolah dasar dengan 6 rombongan belajar.', 'data' => ['lat' => '-10.2050', 'lng' => '123.8260']],
+            ['nama' => 'Posyandu Dusun C', 'ikon' => '🩺', 'subjudul' => 'Kesehatan', 'deskripsi' => 'Posyandu balita dan lansia setiap Selasa minggu kedua.', 'data' => ['lat' => '-10.2240', 'lng' => '123.8260']],
+            ['nama' => 'Sumber Mata Air Bukit Utara', 'ikon' => '⛲', 'subjudul' => 'Air bersih', 'deskripsi' => 'Sumber air jaringan perpipaan desa.', 'data' => ['lat' => '-10.1990', 'lng' => '123.8420']],
+            ['nama' => 'Embung Desa', 'ikon' => '💧', 'subjudul' => 'Air bersih', 'deskripsi' => 'Penampung air hujan untuk ternak dan kebun saat kemarau.', 'data' => ['lat' => '-10.2260', 'lng' => '123.8460']],
+            ['nama' => 'Rumah Produksi BUMDes', 'ikon' => '🍯', 'subjudul' => 'Ekonomi', 'deskripsi' => 'Pengolahan dan pengemasan gula lontar dan madu hutan.', 'data' => ['lat' => '-10.2070', 'lng' => '123.8480']],
+            ['nama' => 'Hamparan Kebun Lontar', 'ikon' => '🌴', 'subjudul' => 'Potensi desa', 'deskripsi' => 'Sumber nira untuk gula lontar dan bahan anyaman.', 'data' => ['lat' => '-10.2290', 'lng' => '123.8220']],
+        ]);
+        $this->items('galeri', array_map(fn ($g) => ['nama' => $g[0], 'data' => ['warna' => $g[1]]], [
+            ['Musyawarah Desa', '#1F5F3F'], ['Peresmian Air Bersih Dusun C', '#2E7D9A'], ['Posyandu Balita', '#B5476B'],
+            ['Pelatihan Kemasan BUMDes', '#A0522D'], ['Gotong Royong Rabat Jalan', '#5B6B2F'], ['Panen Nira Lontar', '#8A5A22'],
+        ]));
         $this->items('perangkat', [
             ['nama' => 'Yosef M. Benu', 'subjudul' => 'Kepala Desa', 'ikon' => '👤'],
             ['nama' => 'Maria G. Tefa', 'subjudul' => 'Sekretaris Desa', 'ikon' => '👤'],

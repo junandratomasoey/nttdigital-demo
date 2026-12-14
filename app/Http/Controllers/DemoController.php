@@ -12,7 +12,7 @@ class DemoController extends Controller
 {
     /** Halaman per jenis yang boleh dibuka (selain beranda & daftar post). */
     private const HALAMAN = [
-        'desa'     => ['profil', 'apbdes', 'layanan-surat', 'produk', 'kontak'],
+        'desa'     => ['profil', 'apbdes', 'data-desa', 'layanan-surat', 'produk', 'galeri', 'kontak'],
         'sekolah'  => ['profil', 'guru', 'galeri', 'ppdb', 'kontak'],
         'umkm'     => ['profil', 'produk', 'kontak'],
         'gereja'   => ['profil', 'jadwal', 'pelayanan', 'persembahan', 'kontak'],

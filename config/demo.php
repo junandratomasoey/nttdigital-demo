@@ -27,11 +27,13 @@ return [
             'post'  => ['Berita', 'berita'],
             'menu'  => [
                 ['Beranda', '/'], ['Profil', '/profil'], ['Berita', '/berita'],
-                ['APBDes', '/apbdes'], ['Layanan Surat', '/layanan-surat'], ['Produk Desa', '/produk'], ['Kontak', '/kontak'],
+                ['APBDes', '/apbdes'], ['Data Desa', '/data-desa'], ['Layanan Surat', '/layanan-surat'],
+                ['Produk', '/produk'], ['Galeri', '/galeri'], ['Kontak', '/kontak'],
             ],
             'item'  => [
                 'perangkat' => 'Perangkat Desa', 'surat' => 'Jenis Surat', 'produk' => 'Produk Desa',
                 'apbdes' => 'APBDes', 'statistik' => 'Statistik', 'galeri' => 'Galeri',
+                'penduduk' => 'Data Penduduk', 'lokasi' => 'Titik Peta Desa',
             ],
             'form'  => ['surat' => 'Permohonan Surat', 'pesan' => 'Pesan / Aspirasi'],
         ],
